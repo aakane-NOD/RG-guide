@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JP SMART SIM - မှတ်ပုံတင်နည်းလမ်း</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0392b;
+    --dark: #1a1a1a;
+    --gray: #4a4a4a;
+    --light-gray: #f5f5f5;
+    --border: #e0e0e0;
+    --accent: #2c3e50;
+    --badge-bg: #fef3f2;
+    --badge-border: #fca5a5;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans Myanmar', 'Noto Sans JP', sans-serif;
+    background: #f0f0f0;
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    background: var(--dark);
+    color: white;
+    border-radius: 16px 16px 0 0;
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 160px; height: 160px;
+    background: var(--red);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .logo-square {
+    width: 18px; height: 18px;
+    background: var(--red);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: white;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 13px;
+    opacity: 0.65;
+    line-height: 1.7;
+  }
+
+  /* Info bar */
+  .info-bar {
+    background: var(--red);
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .info-chip {
+    background: rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+  }
+
+  /* Body card */
+  .card {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 0 0 32px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  /* Notice box */
+  .notice-box {
+    margin: 24px 24px 0;
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .notice-box h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notice-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .notice-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .notice-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray);
+    min-width: 120px;
+    padding-top: 1px;
+    white-space: nowrap;
+  }
+  .notice-value {
+    font-weight: 600;
+    color: var(--dark);
+    word-break: break-all;
+  }
+  .badge-red {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: 4px;
+  }
+
+  /* Section */
+  .section {
+    padding: 28px 24px 0;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .step:hover {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--light-gray);
+    cursor: pointer;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--dark);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .step-title {
+    font-size: 14px;
+    font-weight: 700;
+    flex: 1;
+    line-height: 1.5;
+  }
+  .step-subtitle {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  .step-body {
+    padding: 16px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--gray);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Pre-selected highlight */
+  .selected-item {
+    background: var(--success-bg);
+    border: 1.5px solid #86efac;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .selected-icon {
+    color: var(--success);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .selected-text {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--success);
+  }
+  .selected-sub {
+    font-size: 12px;
+    color: #15803d;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* Code box */
+  .code-box {
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .code-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Noto Sans JP', monospace;
+  }
+  .code-label {
+    font-size: 11px;
+    opacity: 0.65;
+  }
+  .code-value {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* List items */
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+  .step-list li::before {
+    content: '◆';
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  /* Warning */
+  .warn-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #92400e;
+  }
+  .warn-box strong {
+    color: #b45309;
+  }
+
+  /* Payment section */
+  .payment-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin: 10px 0;
+  }
+
+  /* Footer */
+  .footer-section {
+    padding: 24px 24px 0;
+  }
+  .footer-box {
+    background: var(--light-gray);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .footer-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-box p {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--gray);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 24px 0;
+  }
+
+  .highlight-text {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .doc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .doc-chip {
+    background: #f3f4f6;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 12px 8px 40px; }
+    .header, .section, .footer-section { padding-left: 18px; padding-right: 18px; }
+    .info-bar { padding: 12px 18px; }
+    .notice-box { margin: 18px 18px 0; }
+    .divider { margin: 16px 18px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">
+      <div class="logo-square"></div>
+      <span class="logo-text">JP SMART SIM</span>
+    </div>
+    <h1>SIM Card မှတ်ပုံတင်နည်းလမ်း</h1>
+    <p>ဂျပန်ရောက်မတိုင်မှီ ကြိုတင်လျှောက်ထားနိုင်သည် (Overseas Application)</p>
+  </div>
+
+  <!-- Info bar -->
+  <div class="info-bar">
+    <span class="info-chip">📱 CALL SIM</span>
+    <span class="info-chip">💳 Physical SIM Card</span>
+    <span class="info-chip">🌏 Overseas Application</span>
+    <span class="info-chip">🏪 Convenience Store</span>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+
+    <!-- Required info -->
+    <div class="notice-box" style="margin-top:24px;margin-left:24px;margin-right:24px;">
+      <h3>📋 လိုအပ်သောအချက်အလက်များ</h3>
+      <div class="notice-rows">
+        <div class="notice-row">
+          <span class="notice-label">① URL</span>
+          <span class="notice-value" style="font-size:12px;word-break:break-all;">https://user.jpmob.jp/users/init?i=bZ1hgLWz4HgkcbuGapUUEWS1&ss=1</span>
+        </div>
+        <div class="notice-row">
+          <span class="notice-label">② Activate Code</span>
+          <span class="notice-value">SM2626 <span class="badge-red">✓ Fixed</span></span>
+        </div>
+        <div class="notice-row">
+          <span class="notice-label">③ Activate Password</span>
+          <span class="notice-value">UUEWS1 <span class="badge-red">✓ Fixed</span></span>
+        </div>
+        <div class="notice-row">
+          <span class="notice-label">④ ICCID</span>
+          <span class="notice-value" style="color:#999;">SIM Card ပေါ်ရှိနံပါတ်</span>
+        </div>
+        <div class="notice-row">
+          <span class="notice-label">⑤ Mail Address</span>
+          <span class="notice-value" style="color:#999;">မိမိ Email လိပ်စာ</span>
+        </div>
+        <div class="notice-row">
+          <span class="notice-label">⑥ ID Card</span>
+          <span class="notice-value">မှတ်ပုံတင် (ရှေ့+နောက်)</span>
+        </div>
+        <div class="notice-row">
+          <span class="notice-label">⑦ Passport</span>
+          <span class="notice-value">Passport ပထမစာမျက်နှာ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="section">
+      <div class="section-title">မှတ်ပုံတင်ခြင်း အဆင့်ဆင့်</div>
+
+      <div class="steps">
+
+        <!-- Step 1 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Plan နှင့် SIM ရွေးချယ်ခြင်း</div>
+              <div class="step-subtitle">Select Package / Plan / SIM Type / Receiving Method</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <ul class="step-list">
+              <li>URL ကိုဖွင့်ပြီး <span class="highlight-text">Select Package</span> မှ အောက်ပါကိုရွေးပါ</li>
+            </ul>
+
+            <div class="selected-item">
+              <span class="selected-icon">✓</span>
+              <div>
+                <div class="selected-text">CALL SIM ✅ ရွေးပါ</div>
+                <div class="selected-sub">ဖုန်းနံပါတ်ဂျပန်နံပါတ် + Data + SMS ပါဝင်သည်</div>
+              </div>
+            </div>
+
+            <ul class="step-list" style="margin-top:12px;">
+              <li><span class="highlight-text">Plan</span> ကိုရွေးပေးပါ (ပထမဆုံးမှာ20Gbယူတာ တန်တာကြောင့်recommend ပေးပါတယ် နောက်ပိုင်းမှ Plan ပြန်ပြောင်းလို့ရပါတယ်။ Gb များများလိုချင်ရင်တော့ JP SMART MAX ယူချင်လည်းရပါတယ်။)</li>
+            </ul>
+
+            <div class="selected-item">
+              <span class="selected-icon">✓</span>
+              <div>
+                <div class="selected-text">SIM Type: Physical SIM Card ✅</div>
+                <div class="selected-sub">物理SIMカード ကိုရွေးပါ</div>
+              </div>
+            </div>
+
+            <div class="selected-item">
+              <span class="selected-icon">✓</span>
+              <div>
+                <div class="selected-text">Receiving: 店舗で受け取る (Receive at store) ✅</div>
+                <div class="selected-sub">SIM card ကို ဂျပန်ရောက်တဲ့နေ့ ကုမ္ပဏီမှ လက်ခံရယူပါ။</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Account ဖန်တီးခြင်း</div>
+              <div class="step-subtitle">Register Email Address & Password</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <ul class="step-list">
+              <li>အမြဲတမ်းအသုံးပြုနေသော <span class="highlight-text">Mail Address</span> ကိုထည့်ပါ</li>
+              <li>Password (အနည်းဆုံးစာလုံး ၆ လုံး) သတ်မှတ်ပါ</li>
+              <li>ဤ Email ဆီသို့ ငွေပေးချေမှုအကြောင်းကြားချက်များ ရောက်မည်</li>
+            </ul>
+            <div class="warn-box">⚠️ <strong>Password မမေ့အောင်သေချာမှတ်ထားပါ။</strong> My Page Login အတွက်လိုအပ်မည်</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">ကိုယ်ရေးအချက်အလက် ဖြည့်သွင်းခြင်း</div>
+              <div class="step-subtitle">ID Document Details & Personal Info</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <ul class="step-list">
+              <li><span class="highlight-text">Identification Number</span> နေရာတွင် Passport Number ဖြည့်ပါ</li>
+              <li>Name / Gender / Date of Birth (e.g. 2000/01/01) ဖြည့်ပါ</li>
+              <li>Nationality နှင့် Preferred Language ရွေးပါ</li>
+            </ul>
+
+            <div style="margin-top:12px;font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px;">📍 လိပ်စာ (Overseas Application)</div>
+            <ul class="step-list">
+              <li>မိမိနိုင်ငံ လိပ်စာကို <span class="highlight-text">English (Roman alphabets)</span> ဖြင့်ထည့်ပါ</li>
+              <li>State / Province / Region, City / Street, Postal Code ဖြည့်ပါ</li>
+              <li>ဂျပန်ရောက်ပြီးနောက် My Page မှ Residence Card လိပ်စာသို့ update လုပ်ပါ</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">4</div>
+            <div>
+              <div class="step-title">ID Document တင်ခြင်း (Overseas)</div>
+              <div class="step-subtitle">Upload Identity Documents — 3 images required</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="doc-list">
+              <div class="doc-chip">📄 မှတ်ပုံတင် (ရှေ့)</div>
+              <div class="doc-chip">📄 မှတ်ပုံတင် (နောက်)</div>
+              <div class="doc-chip">📘 Passport ပထမစာမျက်နှာ</div>
+            </div>
+            <ul class="step-list" style="margin-top:14px;">
+              <li>ပုံပေါ်လာသည်အထိ စောင့်ပြီးမှ Next သို့ဆက်ပါ</li>
+              <li>Name / Date of Birth / Address — ID နှင့်တိုက်ဆိုင်မှုရှိမှ ဖြစ်မည်</li>
+              <li>ID Card နှင့် Passport <span class="highlight-text">သက်တမ်း ၃၀ ရက်</span> ကျော်ကျန်ရမည်</li>
+            </ul>
+            <div class="warn-box">⚠️ စစ်ဆေးမှုကြာချိန်: <strong>ရုံးချိန်အတွင်း ≈ 4 နာရီ</strong>၊ ရုံးချိန်ပြင်ပ Submit ပါက နောက်ရက်ဆောင်ရွက်မည်</div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">5</div>
+            <div>
+              <div class="step-title">ငွေပေးချေနည်း + SIM အချက်အလက်</div>
+              <div class="step-subtitle">Payment Method & Seller/SIM Info</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="selected-item">
+              <span class="selected-icon">✓</span>
+              <div>
+                <div class="selected-text">ငွေပေးချေနည်း: Convenience Store (My Payment) ✅</div>
+                <div class="selected-sub">マイペイメント（コンビニ） ကိုရွေးပါ — နောက်မှ ပြောင်းလို့ရမည်</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px;">🏪 Activate Code / Password ထည့်ပါ</div>
+            <div class="code-box">
+              <div class="code-row">
+                <span class="code-label">Activate Code</span>
+                <span class="code-value">SM2626</span>
+              </div>
+              <div style="height:1px;background:rgba(255,255,255,0.15);"></div>
+              <div class="code-row">
+                <span class="code-label">Activate Password</span>
+                <span class="code-value">UUEWS1</span>
+              </div>
+            </div>
+
+            <ul class="step-list" style="margin-top:12px;">
+              <li><span class="highlight-text">Sale directly by Stores</span> → Shop ကိုရွေးပါ</li>
+              <li><span class="highlight-text">Activate date</span> — ဂျပန်တွင် ဖုန်းစသုံးမည့်ရက်ကိုထည့်ပါ။ ဂျပန်စရောက်မည့်နေ့ကိုထည့်သူများပါသည်။</li>
+              <li>မိမိ ICCID (SIM Card Number) ဖြည့်ပါ</li>
+            </ul>
+            <div class="warn-box">⚠️ Activation date သည် လတွက်ဖြင့်တွက်မည်ဖြစ်သည်။ (ရက်တွက်မဟုတ်)</div>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">6</div>
+            <div>
+              <div class="step-title">အတည်ပြုခြင်း & Confirm</div>
+              <div class="step-subtitle">Final Confirmation & Application Submit</div>
+            </div>
+          </div>
+          <div class="step-body">
+            <ul class="step-list">
+              <li>ဖြည့်ထားသောအချက်အလက်များ မှန်မမှန် စစ်ဆေးပါ</li>
+              <li>အရေးကြီးသောသတိပေးချက်များ ဖတ်ပြီး <span class="highlight-text">Agree</span> ကို ✓ နှိပ်ပါ</li>
+              <li><span class="highlight-text">申し込み確定 (Confirm Application)</span> ကို Click ပါ</li>
+              <li>Submit ပြီးနောက် Dashboard ကိုတွေ့မည် — ဖုန်းနံပါတ်ကိုစစ်နိုင်မည်</li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /steps -->
+    </div><!-- /section -->
+
+    <div class="divider"></div>
+
+    <!-- Bill payment after arriving Japan -->
+    <div class="footer-section">
+      <div class="section-title" style="font-size:15px;margin-bottom:14px;">ဂျပန်ရောက်ပြီးနောက် ဆောင်ရွက်ရမည့်အချက်များ <span style="content:'';flex:1;height:1px;background:var(--border);display:inline-block;vertical-align:middle;margin-left:8px;"></span></div>
+
+      <div class="footer-box" style="margin-bottom:14px;">
+        <h4>📱 SIM Card ထည့်ခြင်း</h4>
+        <p>ဂျပန်ရောက်ရင် SIM Card ကိုဖုန်းထဲထည့်ပြီး APN Setting ပြောင်းပါ။<br>
+        SIM Card နှင့် APN Setting Guide Book ကို Company ဘက်မှ ပေးမည်။</p>
+      </div>
+
+      <div class="footer-box" style="margin-bottom:14px;">
+        <h4>💰 ဘေလ်ပေးချေနည်း (Convenience Store)</h4>
+        <p>
+          ① Register ထားသော Email ဆီသို့ လစဉ်ငွေပေးချေမှုစာ ရောက်မည်<br>
+          ② Email ကို Click → <strong>Show Barcode</strong> ကိုနှိပ်ပါ<br>
+          ③ စစ်ဆေးပြီး OK ရွေးပါ<br>
+          ④ ပေါ်လာသော Barcode ကို Convenience Store Staff ကိုပြပြီး ငွေပေးပါ<br>
+          &nbsp;&nbsp;&nbsp;(ミニストップ / セイコーマート / セブンイレブン / ファミリーマート / ローソン)
+        </p>
+      </div>
+
+      <div class="footer-box" style="margin-bottom:14px;">
+        <h4>📞 Line Group ထဲ ဖုန်းနံပါတ်ပို့ပါ</h4>
+        <p>Register ပြီးရင် ဖွဲ့ထားသော Line Group ထဲ ဖုန်းနံပါတ်ကို <strong>Japanese ဖြင့်</strong> ရေးပို့ပါ<br><br>
+        <em>Example:<br>
+        こんにちは<br>
+        〇月に入社予定の〇〇です。<br>
+        こちらは私が日本で使う電話番号です。<br><br>
+        000-0000-0000<br><br>
+        よろしくお願いいたします。</em>
+        </p>
+      </div>
+
+      <div class="footer-box">
+        <h4>⚠️ 解約 (ဖျက်သိမ်းခြင်း) သတိပေးချက်</h4>
+        <p>
+          ဂျပန်ရောက်ပြီး ဒီ SIM ဆက်မသုံးပါက <strong>My Page မှ 解約 ပြုလုပ်ပါ</strong><br>
+          JP Mobile တွင် 解約 ကြေး <strong>အလကား</strong> ဖြစ်သည် (ဂျပန်အများစု ¥8,000↑ ပေးရသည်)<br><br>
+          ဂျပန်ရောက်ပြီး နောက်ဖုန်းနှင့်ပတ်သတ်ပြီး မေးမြန်းလိုပါက <strong>Supporting Center</strong> ကိုဆက်သွယ်ပါ။ One Terrace ကို ဆက်သွယ်ရန် မလိုအပ်ပါ။
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:20px 24px 0;font-size:11px;color:#999;">
+      JP SMART SIM by DXHUB inc. · March 2026 Revision<br>
+      LINE: @jpmobsupport · WhatsApp: +817043517679
+    </div>
+
+  </div><!-- /card -->
+</div><!-- /wrapper -->
+</body>
+</html>
